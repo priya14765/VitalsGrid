@@ -19,7 +19,7 @@ export function AiActionFeed({ onOpen }: { readonly onOpen: (p: TransferProposal
         <p>At <b>{top.recipientId}</b> · Transfer <b>{top.quantity} units</b> from <b>{top.donorId}</b></p>
       </div>
       <button className="plan-button" onClick={() => onOpen(top)}>View plan <span>→</span></button>
-      <div className="match-ring" style={{ '--score': `${top.score * 3.6}deg` } as CSSProperties}><b>{top.score}</b><small>match</small></div>
+      <div className="match-ring" style={{ '--score': `${top.score * 3.6}deg` } as CSSProperties}><b>{top.score}%</b><small>match</small></div>
     </div>) : <p>No open stockout risks.</p>}
     {order ? <div className="procurement-note"><span>PROCURE</span><p>Order <b>{order.quantity} units</b> of {med(order.medicineId)}<small>{order.leadDays}-day lead time</small></p></div> : null}
   </GlassCard>);

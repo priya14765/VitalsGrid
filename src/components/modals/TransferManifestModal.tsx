@@ -18,7 +18,7 @@ export function TransferManifestModal({ transfer: t, onClose }: Props): ReactEle
         <tr><th scope="row">Route</th><td>{fac(t.donorId)} → {fac(t.recipientId)}</td></tr>
         <tr><th scope="row">Transit</th><td className="m">{t.transitHours} h</td></tr>
         <tr><th scope="row">Temperature</th><td>{med?.requiresColdChain ? '2–8 °C cold chain' : '15–25 °C ambient'}</td></tr>
-        <tr><th scope="row">Match score</th><td className="m">{t.score}/100</td></tr></tbody></table>
+        <tr><th scope="row">Match score</th><td className="m">{t.score}%</td></tr></tbody></table>
       <h3>Batch lots (earliest expiry first)</h3>
       <table><thead><tr><th scope="col">Lot</th><th scope="col">Units</th><th scope="col">Expires in</th></tr></thead>
         <tbody>{t.lots.map((l) => (<tr key={l.batchId}><td className="m">{l.batchId}</td><td className="m">{l.quantity}</td><td className="m">{l.daysUntilExpiry} d</td></tr>))}</tbody></table>

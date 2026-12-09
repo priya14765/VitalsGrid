@@ -28,7 +28,7 @@ function Shell(): ReactElement {
   const goTo = (v: ViewId, f: InventoryFilter): void => { setFilter(f); setView(v); };
   const [tour, setTour] = useState(false);
   const [open, setOpen] = useState<TransferProposal | null>(null);
-  return (<div className="shell"><a className="skip" href="#main">Skip to main content</a><SidebarNav active={view} onSelect={setView} brand={state.brand} tagline={state.tagline} />
+  return (<div className="shell"><a className="skip" href="#main">Skip to main content</a><SidebarNav active={view} onSelect={setView} tagline={state.tagline} />
     <main id="main" data-view={view}><CommandTopBar onTour={() => setTour(true)} />
       {view === 'dashboard' ? (<><HeroCommandBanner /><KpiTelemetryRow onSelect={goTo} /><div className="grid2"><StockoutForecastChart /><AiActionFeed onOpen={setOpen} /></div>
         <div style={{ marginTop: 14 }}><NetworkMap title="Facility Inventory Overview" state={state} arcs={proposals} day={0} /></div></>) : null}

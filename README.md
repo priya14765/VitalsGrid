@@ -1,4 +1,4 @@
-# DoseGuard: Clinical Supply-Chain Digital Twin
+# VitalsGrid
 
 Predict medicine stockouts, intercept batch-level expiry waste (FEFO) and redistribute stock across hospitals
 before shortages happen. Built in the same shape as the GitHub Roast and Rescue project: a Flask app, a
@@ -38,9 +38,10 @@ Requires Python 3.10+.
 python -m venv venv  
 venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m flask --app app.main run --debug                        # http://127.0.0.1:5000
+python -m flask --app app.main run --debug
 python -m unittest discover -s tests -t . -v            # Windows: py -m ...
 ```
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
 No keys or environment variables are needed. State is stored only in your browser (`localStorage`).
 

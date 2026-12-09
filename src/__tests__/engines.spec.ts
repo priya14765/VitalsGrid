@@ -45,6 +45,13 @@ describe('redistributionEngine', () => {
       medicines: state.medicines.map((m) => ({ ...m, requiresColdChain: true })) };
     expect(proposeTransfers(noFleet)).toHaveLength(0);
   });
+  it('re-roll seeds change stockout severity and recommendation match scores', () => {
+    const first = proposeTransfers(createProceduralScenario(1));
+    const rerolled = proposeTransfers(createProceduralScenario(2));
+    expect(first.map((proposal) => proposal.score)).not.toEqual(rerolled.map((proposal) => proposal.score));
+    expect(createProceduralScenario(2).inventory.filter((row) => row.facilityId === 'F1' || row.facilityId === 'F4')
+      .filter((row) => row.batches.reduce((sum, batch) => sum + batch.quantity, 0) / row.dailyBurn <= 7).length).toBeGreaterThanOrEqual(2);
+  });
 });
 
 describe('procurementEngine', () => {

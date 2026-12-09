@@ -34,7 +34,7 @@ export function TimeMachineView(): ReactElement {
   return (<><GlassCard title="Time Machine: what if you act, or don't?">
     <div data-tour="time-machine-scrubber"><label>Day <span className="m">{day}</span> <input type="range" min={0} max={14} value={day} onChange={(e) => setDay(Number(e.target.value))} aria-label="Day to inspect" /></label></div>
     <div className="grid2" style={{ margin: '12px 0' }}><Panel title="If you do nothing" m={b} color="var(--r)" /><Panel title="If you follow the AI plan" m={p} color="var(--g)" /></div>
-    <div className="grid2" data-tour="time-machine-maps" style={{ gridTemplateColumns: '1fr 1fr', margin: '12px 0' }}>
+    <div className="grid2 time-machine-maps" data-tour="time-machine-maps" style={{ margin: '12px 0' }}>
       <NetworkMap title="Network if you do nothing" state={state} arcs={[]} day={day} />
       <NetworkMap title="Network if you follow the plan" state={planState} arcs={proposals} day={day} /></div>
     <svg viewBox="0 0 380 125" width="100%" role="img" aria-label="Medicine lines out of stock over 14 days, doing nothing versus following the plan">

@@ -35,7 +35,7 @@ export function TransferProposalDrawer({ proposal, onClose }: Props): ReactEleme
       <p role="status" style={{ color: bufferOk ? 'var(--g)' : 'var(--r)' }}>{bufferOk ? '✅ 14-Day Buffer Intact' : '⚠️ Buffer Breach Warning'}</p>
       <h3>Recipient runway</h3><p className="m">{before} d → {after} d <progress max={60} value={Math.min(60, after)} aria-label="Recipient runway after transfer" /></p>
       <h3>Donor expiry waste</h3><p className="m">{wasteBefore} units → {wasteAfter} units</p>
-      <h3>AI Match Score <span className="m">{p.score}/100</span></h3>
+      <h3>AI Match Score <span className="m">{p.score}%</span></h3>
       <ul className="m"><li>Urgency {p.scoreParts.urgency}/40</li><li>Wastage saved {p.scoreParts.wastage}/30</li><li>Logistics {p.scoreParts.logistics}/20</li><li>Buffer safety {p.scoreParts.buffer}/10</li></ul>
       <h3>Why this decision?</h3><ul>{narrateTransfer(p, names, before).map((l) => <li key={l}>{l}</li>)}</ul>
       <button className="primary" onClick={approve}>Approve &amp; Dispatch Transfer</button> <button onClick={onClose}>Cancel</button></>) : null}

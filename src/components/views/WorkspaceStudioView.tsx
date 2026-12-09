@@ -12,7 +12,7 @@ const MAX_BYTES = 1_000_000;
 export function WorkspaceStudioView(): ReactElement {
   const { state, applyCustom } = useWorkspace();
   const [tab, setTab] = useState<Tab>('brand');
-  const [brand, setBrand] = useState(state.brand);
+  const brand = 'VitalsGrid';
   const [tagline, setTagline] = useState(state.tagline);
   const [csv, setCsv] = useState(() => inventoryToCsv(state));
   const [msgs, setMsgs] = useState<readonly string[]>([]);
@@ -33,7 +33,7 @@ export function WorkspaceStudioView(): ReactElement {
       <button role="tab" aria-selected={tab === 'brand'} onClick={() => setTab('brand')}>1. Brand &amp; Hero</button>{' '}
       <button role="tab" aria-selected={tab === 'csv'} onClick={() => setTab('csv')}>2. Medicines, Batches &amp; CSV</button></div>
     {tab === 'brand' ? (<div role="tabpanel" style={{ marginTop: 12 }}>
-      <label>Platform name <input value={brand} maxLength={40} onChange={(e) => setBrand(e.target.value)} /></label><br /><br />
+      <label>Platform name <input value="VitalsGrid" readOnly /></label><br /><br />
       <label>Tagline <input value={tagline} maxLength={80} onChange={(e) => setTagline(e.target.value)} /></label></div>) : (
       <div role="tabpanel" style={{ marginTop: 12 }}>
         <p style={{ color: 'var(--mu)' }}>One row per batch: medicine, facility, batchId, quantity, daysUntilExpiry, dailyBurn. Up to 4 facilities.</p>

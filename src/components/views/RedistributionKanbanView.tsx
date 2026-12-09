@@ -17,9 +17,9 @@ export function RedistributionKanbanView({ onViewPlan }: { readonly onViewPlan: 
   const done = state.transfers.filter((t) => t.status === 'COMPLETED');
   const card = (t: TransferProposal, actions: ReactNode): ReactElement => (
     <article key={t.id} className="glass" style={{ marginBottom: 10 }}><strong>{t.quantity} × {med(t.medicineId)}</strong>
-      <div style={{ color: 'var(--mu)' }}>{fac(t.donorId)} → {fac(t.recipientId)}</div><div className="m">Match {t.score}/100 · {t.transitHours} h</div>{actions}</article>);
+      <div style={{ color: 'var(--mu)' }}>{fac(t.donorId)} → {fac(t.recipientId)}</div><div className="m">Match {t.score}% · {t.transitHours} h</div>{actions}</article>);
   const manifestBtn = (t: TransferProposal): ReactElement => <button onClick={() => setManifest(t)}>Manifest</button>;
-  return (<><div className="grid4" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+  return (<><div className="grid4 kanban-board">
     <Column title="Suggested by AI" color="var(--c)" count={proposals.length}>{proposals.length === 0 ? <p>No open deficits.</p> : proposals.map((t) => card(t, <button className="primary" onClick={() => onViewPlan(t)}>View Plan</button>))}</Column>
     <Column title="Approved & Dispatched" color="var(--a)" count={transit.length}>{transit.map((t) => card(t, <>{manifestBtn(t)} <button onClick={() => completeTransfer(t.id)}>Mark delivered</button></>))}</Column>
     <Column title="Completed" color="var(--g)" count={done.length}>{done.map((t) => card(t, manifestBtn(t)))}</Column></div>
